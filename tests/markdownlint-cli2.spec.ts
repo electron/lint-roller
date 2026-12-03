@@ -97,6 +97,26 @@ describe('markdownlint-cli2', () => {
     expect(status).toEqual(0);
   });
 
+  it('should allow MDX comments if EMD003 enabled', async () => {
+    const { status, stderr } = await runMarkdownlint(
+      [path.resolve(FIXTURES_DIR, 'mdx-comments.md')],
+      { EMD003: true },
+    );
+
+    expect(stderr).toBe('');
+    expect(status).toEqual(0);
+  });
+
+  it('should not allow opening curly braces alongside MDX comments if EMD003 enabled', async () => {
+    const { status, stderr } = await runMarkdownlint(
+      [path.resolve(FIXTURES_DIR, 'mdx-comments-curly-braces.md')],
+      { EMD003: true },
+    );
+
+    expect(stderr).toMatchSnapshot();
+    expect(status).toEqual(1);
+  });
+
   it('should not allow newlines in link text if EMD004 enabled', async () => {
     const { status, stderr } = await runMarkdownlint(
       [path.resolve(FIXTURES_DIR, 'newline-in-link-text.md')],

@@ -7,9 +7,40 @@ export const description =
 export const tags = ['braces'];
 
 const UNESCAPED_REGEX = /(?<!\\){/g;
+// MDX comments, e.g. `{/* truncate */}`, which may span multiple lines
+const MDX_COMMENT_REGEX = /(?<!\\)\{\s*\/\*[\s\S]*?\*\/\s*\}/g;
+
+// Returns the positions of the opening curly brace of each
+// MDX comment in the document, as `${lineNumber}:${column}`
+function getMdxCommentStarts(lines) {
+  const starts = new Set();
+  const content = lines.join('\n');
+
+  if (!content.includes('/*')) {
+    return starts;
+  }
+
+  let lineNumber = 1;
+  let lineStart = 0;
+
+  for (const match of content.matchAll(MDX_COMMENT_REGEX)) {
+    let newline = content.indexOf('\n', lineStart);
+
+    while (newline !== -1 && newline < match.index) {
+      lineNumber++;
+      lineStart = newline + 1;
+      newline = content.indexOf('\n', lineStart);
+    }
+
+    starts.add(`${lineNumber}:${match.index - lineStart + 1}`);
+  }
+
+  return starts;
+}
 
 function EMD003(params, onError) {
   const tokens = params.parsers.markdownit.tokens.filter((token) => token.type === 'inline');
+  const mdxCommentStarts = getMdxCommentStarts(params.lines);
 
   for (const token of tokens) {
     for (const childToken of token.children) {
@@ -40,10 +71,17 @@ function EMD003(params, onError) {
             const matches = rawContent.matchAll(UNESCAPED_REGEX);
 
             for (const match of matches) {
+              const column = node.position.start.offset + 1 + match.index;
+
+              // MDX comments are fine, they don't need to be escaped
+              if (mdxCommentStarts.has(`${childToken.lineNumber}:${column}`)) {
+                continue;
+              }
+
               onError({
                 lineNumber: childToken.lineNumber,
                 detail: 'Unescaped opening curly brace',
-                range: [node.position.start.offset + 1 + match.index, 1],
+                range: [column, 1],
               });
             }
           },

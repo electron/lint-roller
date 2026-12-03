@@ -15,6 +15,12 @@ tests/fixtures/angle-brackets.md:127:21 EMD002/no-angle-brackets No unescaped op
 "
 `;
 
+exports[`markdownlint-cli2 > should not allow opening curly braces alongside MDX comments if EMD003 enabled 1`] = `
+"tests/fixtures/mdx-comments-curly-braces.md:3:48 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
+tests/fixtures/mdx-comments-curly-braces.md:5:1 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
+"
+`;
+
 exports[`markdownlint-cli2 > should not allow opening curly braces if EMD003 enabled 1`] = `
 "tests/fixtures/curly-braces.md:6:1 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
 "
