@@ -137,6 +137,53 @@ describe('markdownlint-cli2', () => {
     expect(status).toEqual(1);
   });
 
+  it('should not let MDX comment delimiters in code hide opening curly braces if EMD003 enabled with allow_mdx_comments', async () => {
+    const { status, stderr } = await runMarkdownlint(
+      [path.resolve(FIXTURES_DIR, 'mdx-comments-code.md')],
+      { EMD003: { allow_mdx_comments: true } },
+    );
+
+    expect(stderr).toMatchSnapshot();
+    expect(status).toEqual(1);
+  });
+
+  it.each([
+    'mdx-comments.md',
+    'mdx-comments-curly-braces.md',
+    'mdx-comments-unclosed.md',
+    'mdx-comments-code.md',
+  ])(
+    'should report every opening curly brace in %s if EMD003 enabled with allow_mdx_comments disabled',
+    async (fixture) => {
+      const enabled = await runMarkdownlint([path.resolve(FIXTURES_DIR, fixture)], {
+        EMD003: true,
+      });
+      const disabled = await runMarkdownlint([path.resolve(FIXTURES_DIR, fixture)], {
+        EMD003: { allow_mdx_comments: false },
+      });
+
+      expect(enabled.stderr).toMatchSnapshot();
+      expect(enabled.status).toEqual(1);
+      expect(disabled.stderr).toEqual(enabled.stderr);
+      expect(disabled.status).toEqual(enabled.status);
+    },
+  );
+
+  it.each(['curly-braces.md', 'escaped-curly-braces.md'])(
+    'should report the same errors in %s if EMD003 enabled with or without allow_mdx_comments',
+    async (fixture) => {
+      const enabled = await runMarkdownlint([path.resolve(FIXTURES_DIR, fixture)], {
+        EMD003: true,
+      });
+      const allowed = await runMarkdownlint([path.resolve(FIXTURES_DIR, fixture)], {
+        EMD003: { allow_mdx_comments: true },
+      });
+
+      expect(allowed.stderr).toEqual(enabled.stderr);
+      expect(allowed.status).toEqual(enabled.status);
+    },
+  );
+
   it('should not allow newlines in link text if EMD004 enabled', async () => {
     const { status, stderr } = await runMarkdownlint(
       [path.resolve(FIXTURES_DIR, 'newline-in-link-text.md')],

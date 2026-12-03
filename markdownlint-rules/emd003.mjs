@@ -12,6 +12,32 @@ const UNESCAPED_REGEX = /(?<!\\){/g;
 // `{/*` can't run on into a later comment
 const MDX_COMMENT_REGEX = /(?<!\\)\{\s*\/\*(?:(?!\*\/)[\s\S])*\*\/\s*\}/g;
 
+// Returns the content with any code (fenced, indented, or inline)
+// replaced by spaces, keeping newlines so that offsets don't change.
+// Code is never checked for curly braces, but a `{/*` or `*/}` in
+// code mustn't start or end an MDX comment that hides real braces.
+function blankOutCode(content) {
+  const codeRanges = [];
+
+  visit(
+    fromMarkdown(content),
+    (node) => node.type === 'code' || node.type === 'inlineCode',
+    (node) => {
+      codeRanges.push([node.position.start.offset, node.position.end.offset]);
+    },
+  );
+
+  let result = '';
+  let lastEnd = 0;
+
+  for (const [start, end] of codeRanges) {
+    result += content.slice(lastEnd, start) + content.slice(start, end).replace(/[^\n]/g, ' ');
+    lastEnd = end;
+  }
+
+  return result + content.slice(lastEnd);
+}
+
 // Returns a function which checks if the given line number and
 // column (both 1-based) fall inside an MDX comment in the document
 function getMdxCommentChecker(lines) {
@@ -19,7 +45,7 @@ function getMdxCommentChecker(lines) {
   const ranges = [];
 
   if (content.includes('/*')) {
-    for (const match of content.matchAll(MDX_COMMENT_REGEX)) {
+    for (const match of blankOutCode(content).matchAll(MDX_COMMENT_REGEX)) {
       ranges.push([match.index, match.index + match[0].length]);
     }
   }

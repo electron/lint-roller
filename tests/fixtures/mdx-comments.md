@@ -23,3 +23,14 @@ Braces inside a comment {/* see {foo} */} are fine too.
 {/*
   A multi-line comment with {braces} in it
 */}
+
+{/* {a} and {b} */}
+
+Two comments {/* one */} on one line {/* two */}.
+
+{/* comments don't nest, so this {/* is all one comment */}
+
+{/*
+  <Foo bar={{ a: 1 }} />
+  {notes}
+*/}
