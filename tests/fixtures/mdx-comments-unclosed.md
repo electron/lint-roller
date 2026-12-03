@@ -12,3 +12,5 @@ onto another line before {/* a real comment */}.
 {/* closed without a brace */ and then {foo}
 
 {/* this one is never closed, so {bar} is still reported
+
+# Foo {/* #bar /*}

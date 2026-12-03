@@ -16,3 +16,11 @@ But {foo} before an MDX comment {/* comment */} is not fine.
   {/* this inner comment ends the outer one */}
   so {qux} is not inside a comment
 */}
+
+## Heading {/* #bar */} with {baz}
+
+## Heading with a custom ID {/* comment */} {#custom-id}
+
+<!-- markdownlint-disable-next-line MD003 -->
+Setext heading {/* comment */} with {qux}
+-----------------------------------------
