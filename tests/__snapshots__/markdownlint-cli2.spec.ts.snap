@@ -1,5 +1,18 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`markdownlint-cli2 > should not allow MDX comments if EMD003 enabled without allow_mdx_comments 1`] = `
+"tests/fixtures/mdx-comments.md:3:1 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
+tests/fixtures/mdx-comments.md:5:21 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
+tests/fixtures/mdx-comments.md:6:1 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
+tests/fixtures/mdx-comments.md:6:35 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
+tests/fixtures/mdx-comments.md:6:1 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
+tests/fixtures/mdx-comments.md:6:35 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
+tests/fixtures/mdx-comments.md:8:1 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
+tests/fixtures/mdx-comments.md:13:3 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
+tests/fixtures/mdx-comments.md:15:3 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
+"
+`;
+
 exports[`markdownlint-cli2 > should not allow newlines in link text if EMD004 enabled 1`] = `
 "tests/fixtures/newline-in-link-text.md:1 EMD004/no-newline-in-links Newlines inside link text
 tests/fixtures/newline-in-link-text.md:4 EMD004/no-newline-in-links Newlines inside link text
@@ -15,7 +28,7 @@ tests/fixtures/angle-brackets.md:127:21 EMD002/no-angle-brackets No unescaped op
 "
 `;
 
-exports[`markdownlint-cli2 > should not allow opening curly braces alongside MDX comments if EMD003 enabled 1`] = `
+exports[`markdownlint-cli2 > should not allow opening curly braces alongside MDX comments if EMD003 enabled with allow_mdx_comments 1`] = `
 "tests/fixtures/mdx-comments-curly-braces.md:3:48 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
 tests/fixtures/mdx-comments-curly-braces.md:5:1 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
 "

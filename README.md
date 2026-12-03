@@ -24,6 +24,19 @@ across repos. To use the base config, extend it in `.markdownlint.json`:
 }
 ```
 
+The custom `no-curly-braces` (`EMD003`) rule flags unescaped opening curly
+braces, which don't play nice with MDX. It is off in the base config, and
+when enabled it can be told to allow MDX comments such as `{/* truncate */}`
+with the `allow_mdx_comments` option:
+
+```json
+{
+  "no-curly-braces": {
+    "allow_mdx_comments": true
+  }
+}
+```
+
 `lint-roller-markdown-links` is a command to further lint links to find
 broken relative links, including URL fragments.
 

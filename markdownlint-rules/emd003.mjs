@@ -40,7 +40,8 @@ function getMdxCommentStarts(lines) {
 
 function EMD003(params, onError) {
   const tokens = params.parsers.markdownit.tokens.filter((token) => token.type === 'inline');
-  const mdxCommentStarts = getMdxCommentStarts(params.lines);
+  const allowMdxComments = params.config?.allow_mdx_comments === true;
+  const mdxCommentStarts = allowMdxComments ? getMdxCommentStarts(params.lines) : new Set();
 
   for (const token of tokens) {
     for (const childToken of token.children) {
@@ -73,7 +74,7 @@ function EMD003(params, onError) {
             for (const match of matches) {
               const column = node.position.start.offset + 1 + match.index;
 
-              // MDX comments are fine, they don't need to be escaped
+              // MDX comments are fine if allowed, they don't need to be escaped
               if (mdxCommentStarts.has(`${childToken.lineNumber}:${column}`)) {
                 continue;
               }
