@@ -10,6 +10,11 @@ tests/fixtures/mdx-comments.md:6:35 EMD003/no-curly-braces No unescaped opening 
 tests/fixtures/mdx-comments.md:8:1 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
 tests/fixtures/mdx-comments.md:13:3 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
 tests/fixtures/mdx-comments.md:15:3 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
+tests/fixtures/mdx-comments.md:17:25 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
+tests/fixtures/mdx-comments.md:17:33 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
+tests/fixtures/mdx-comments.md:19:1 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
+tests/fixtures/mdx-comments.md:23:1 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
+tests/fixtures/mdx-comments.md:24:29 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
 "
 `;
 
@@ -36,5 +41,11 @@ tests/fixtures/mdx-comments-curly-braces.md:5:1 EMD003/no-curly-braces No unesca
 
 exports[`markdownlint-cli2 > should not allow opening curly braces if EMD003 enabled 1`] = `
 "tests/fixtures/curly-braces.md:6:1 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
+"
+`;
+
+exports[`markdownlint-cli2 > should not treat unclosed MDX comments as comments if EMD003 enabled with allow_mdx_comments 1`] = `
+"tests/fixtures/mdx-comments-unclosed.md:1:15 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
+tests/fixtures/mdx-comments-unclosed.md:1:15 EMD003/no-curly-braces No unescaped opening curly braces in text (does not play nice with MDX) [Unescaped opening curly brace]
 "
 `;

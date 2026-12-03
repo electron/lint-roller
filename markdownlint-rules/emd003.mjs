@@ -7,41 +7,46 @@ export const description =
 export const tags = ['braces'];
 
 const UNESCAPED_REGEX = /(?<!\\){/g;
-// MDX comments, e.g. `{/* truncate */}`, which may span multiple lines
-const MDX_COMMENT_REGEX = /(?<!\\)\{\s*\/\*[\s\S]*?\*\/\s*\}/g;
+// MDX comments, e.g. `{/* truncate */}`, which may span multiple
+// lines - the comment body stops at the first `*/` so that a stray
+// `{/*` can't run on into a later comment
+const MDX_COMMENT_REGEX = /(?<!\\)\{\s*\/\*(?:(?!\*\/)[\s\S])*\*\/\s*\}/g;
 
-// Returns the positions of the opening curly brace of each
-// MDX comment in the document, as `${lineNumber}:${column}`
-function getMdxCommentStarts(lines) {
-  const starts = new Set();
+// Returns a function which checks if the given line number and
+// column (both 1-based) fall inside an MDX comment in the document
+function getMdxCommentChecker(lines) {
   const content = lines.join('\n');
+  const ranges = [];
 
-  if (!content.includes('/*')) {
-    return starts;
-  }
-
-  let lineNumber = 1;
-  let lineStart = 0;
-
-  for (const match of content.matchAll(MDX_COMMENT_REGEX)) {
-    let newline = content.indexOf('\n', lineStart);
-
-    while (newline !== -1 && newline < match.index) {
-      lineNumber++;
-      lineStart = newline + 1;
-      newline = content.indexOf('\n', lineStart);
+  if (content.includes('/*')) {
+    for (const match of content.matchAll(MDX_COMMENT_REGEX)) {
+      ranges.push([match.index, match.index + match[0].length]);
     }
-
-    starts.add(`${lineNumber}:${match.index - lineStart + 1}`);
   }
 
-  return starts;
+  if (ranges.length === 0) {
+    return () => false;
+  }
+
+  const lineOffsets = [];
+  let offset = 0;
+
+  for (const line of lines) {
+    lineOffsets.push(offset);
+    offset += line.length + 1;
+  }
+
+  return (lineNumber, column) => {
+    const position = lineOffsets[lineNumber - 1] + column - 1;
+
+    return ranges.some(([rangeStart, rangeEnd]) => position >= rangeStart && position < rangeEnd);
+  };
 }
 
 function EMD003(params, onError) {
   const tokens = params.parsers.markdownit.tokens.filter((token) => token.type === 'inline');
   const allowMdxComments = params.config?.allow_mdx_comments === true;
-  const mdxCommentStarts = allowMdxComments ? getMdxCommentStarts(params.lines) : new Set();
+  const isInMdxComment = allowMdxComments ? getMdxCommentChecker(params.lines) : () => false;
 
   for (const token of tokens) {
     for (const childToken of token.children) {
@@ -75,7 +80,7 @@ function EMD003(params, onError) {
               const column = node.position.start.offset + 1 + match.index;
 
               // MDX comments are fine if allowed, they don't need to be escaped
-              if (mdxCommentStarts.has(`${childToken.lineNumber}:${column}`)) {
+              if (isInMdxComment(childToken.lineNumber, column)) {
                 continue;
               }
 

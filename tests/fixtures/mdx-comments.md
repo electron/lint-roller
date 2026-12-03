@@ -13,3 +13,13 @@ Inline MDX comments {/* like this one */} are fine, as are
 > {/* quoted comment */}
 
 - {/* list item comment */}
+
+Braces inside a comment {/* see {foo} */} are fine too.
+
+{/*
+  <Foo bar={1} />
+*/}
+
+{/*
+  A multi-line comment with {braces} in it
+*/}
